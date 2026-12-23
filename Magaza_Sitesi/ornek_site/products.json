@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "ad": "Deve Tabanı",
+    "kategori": "Salon Bitkileri",
+    "fiyat": 890,
+    "eski_fiyat": 1050,
+    "stok": 12,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/dfe8d8/24402c?text=Deve+Tabani",
+    "kisa_aciklama": "Büyük yapraklı, hızlı büyüyen salon bitkisi.",
+    "ozellikler": [
+      "Boy: 70 cm",
+      "Işık: Aydınlık, doğrudan güneşsiz",
+      "Sulama: Haftada bir"
+    ]
+  },
+  {
+    "id": 2,
+    "ad": "Paşa Kılıcı",
+    "kategori": "Salon Bitkileri",
+    "fiyat": 420,
+    "eski_fiyat": 420,
+    "stok": 25,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/dfe8d8/24402c?text=Pasa+Kilici",
+    "kisa_aciklama": "Az ışıkta ve az suyla yaşayabilen bitki.",
+    "ozellikler": [
+      "Boy: 45 cm",
+      "Işık: Az ışığa dayanıklı",
+      "Sulama: Üç haftada bir"
+    ]
+  },
+  {
+    "id": 3,
+    "ad": "Barış Çiçeği",
+    "kategori": "Salon Bitkileri",
+    "fiyat": 560,
+    "eski_fiyat": 640,
+    "stok": 3,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/dfe8d8/24402c?text=Baris+Cicegi",
+    "kisa_aciklama": "Beyaz çiçekli, yarı gölgeyi seven bitki.",
+    "ozellikler": [
+      "Boy: 50 cm",
+      "Işık: Yarı gölge",
+      "Sulama: Toprak kurudukça"
+    ]
+  },
+  {
+    "id": 4,
+    "ad": "Mini Kaktüs Üçlüsü",
+    "kategori": "Sukulentler",
+    "fiyat": 275,
+    "eski_fiyat": 275,
+    "stok": 40,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f1e4cf/5a3d1e?text=Mini+Kaktus+Uclusu",
+    "kisa_aciklama": "Üç farklı türden küçük kaktüs seti.",
+    "ozellikler": [
+      "Saksı çapı: 6 cm",
+      "Işık: Bol güneş",
+      "Sulama: Ayda bir"
+    ]
+  },
+  {
+    "id": 5,
+    "ad": "Ekeverya",
+    "kategori": "Sukulentler",
+    "fiyat": 160,
+    "eski_fiyat": 200,
+    "stok": 4,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/f1e4cf/5a3d1e?text=Ekeverya",
+    "kisa_aciklama": "Gül biçiminde yaprakları olan sukulent.",
+    "ozellikler": [
+      "Saksı çapı: 8 cm",
+      "Işık: Bol güneş",
+      "Sulama: İki haftada bir"
+    ]
+  },
+  {
+    "id": 6,
+    "ad": "Terakota Saksı",
+    "kategori": "Saksılar",
+    "fiyat": 240,
+    "eski_fiyat": 240,
+    "stok": 30,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/f0d6c8/6b2f1a?text=Terakota+Saksi",
+    "kisa_aciklama": "Nefes alan, delikli pişmiş toprak saksı.",
+    "ozellikler": [
+      "Çap: 18 cm",
+      "Malzeme: Terakota",
+      "Tabak dahil"
+    ]
+  },
+  {
+    "id": 7,
+    "ad": "Hasır Sepet Saksı",
+    "kategori": "Saksılar",
+    "fiyat": 380,
+    "eski_fiyat": 450,
+    "stok": 2,
+    "puan": 4.3,
+    "gorsel": "https://placehold.co/600x400/f0d6c8/6b2f1a?text=Hasir+Sepet+Saksi",
+    "kisa_aciklama": "El örgüsü, iç astarlı saksı kılıfı.",
+    "ozellikler": [
+      "Çap: 24 cm",
+      "Malzeme: Hasır",
+      "Su geçirmez astar"
+    ]
+  },
+  {
+    "id": 8,
+    "ad": "Bitki Toprağı 10 L",
+    "kategori": "Bakım",
+    "fiyat": 145,
+    "eski_fiyat": 145,
+    "stok": 60,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/d8e3ea/1f3a4d?text=Bitki+Topragi+10+L",
+    "kisa_aciklama": "Salon bitkileri için torf ve perlit karışımı.",
+    "ozellikler": [
+      "Hacim: 10 litre",
+      "İçerik: Torf ve perlit",
+      "Salon bitkilerine uygun"
+    ]
+  },
+  {
+    "id": 9,
+    "ad": "Pirinç Sprey",
+    "kategori": "Bakım",
+    "fiyat": 320,
+    "eski_fiyat": 390,
+    "stok": 0,
+    "puan": 4.2,
+    "gorsel": "https://placehold.co/600x400/d8e3ea/1f3a4d?text=Pirinc+Sprey",
+    "kisa_aciklama": "Yaprakları nemlendirmek için sprey şişe.",
+    "ozellikler": [
+      "Hacim: 300 ml",
+      "Malzeme: Pirinç",
+      "İnce sis ayarı"
+    ]
+  }
+]

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ürün | Filiz</title>
+<style>
+:root { --zemin:#f7f5ee; --yazi:#22302a; --soluk:#5d6b63; --yesil:#24523a; --cizgi:#d9d8cb; --kirmizi:#a8322a; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--zemin); color:var(--yazi); font:16px/1.55 "Segoe UI",system-ui,sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+main { flex:1; width:100%; }
+.kap { width:min(1100px,100% - 32px); margin-inline:auto; }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:600; line-height:1.2; margin:0; }
+button,input,textarea { font:inherit; color:inherit; }
+button,.dugme { display:inline-block; border:1px solid var(--yesil); background:none; color:var(--yesil); padding:9px 16px; border-radius:4px; cursor:pointer; text-decoration:none; }
+.dolu { background:var(--yesil); color:#fff; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+:focus-visible { outline:3px solid #d49a3a; outline-offset:2px; }
+.ust { border-bottom:1px solid var(--cizgi); background:var(--zemin); position:sticky; top:0; z-index:5; }
+.ust .kap { display:flex; align-items:center; gap:20px; min-height:64px; }
+.logo { font:600 24px Georgia,serif; color:var(--yesil); text-decoration:none; margin-right:auto; }
+.ust nav { display:flex; gap:18px; }
+.ust nav a { color:inherit; text-decoration:none; padding:6px 0; }
+.ust nav a[aria-current] { border-bottom:2px solid var(--yesil); }
+#sepet-sayac { background:var(--yesil); color:#fff; border-radius:10px; padding:1px 8px; margin-left:4px; font-size:14px; }
+.alt { border-top:1px solid var(--cizgi); margin-top:64px; padding:24px 0; color:var(--soluk); }
+dialog { border:0; border-radius:8px; padding:24px; width:min(460px,100% - 32px); color:inherit; }
+dialog::backdrop { background:rgb(20 35 27 / .5); }
+.sepet-satir { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--cizgi); }
+.sepet-satir span:first-child { flex:1; }
+.sepet-alt { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.bildirim { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--yazi); color:#fff; padding:10px 18px; border-radius:4px; opacity:0; transition:opacity .2s; pointer-events:none; }
+.bildirim.acik { opacity:1; }
+.eski { color:var(--soluk); text-decoration:line-through; margin-left:8px; font-weight:400; }
+.uyari { color:var(--kirmizi); font-weight:600; }
+@media (max-width:480px) { .ust .kap { gap:12px; } .logo { font-size:20px; } .ust nav { gap:12px; } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+
+.detay { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:40px; padding-top:40px; }
+.detay img { width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:6px; background:#e6e9df; }
+.detay h1 { font-size:36px; margin:4px 0 10px; }
+.kategori { color:var(--soluk); }
+.fiyat { font-size:26px; font-weight:600; }
+.yildiz { color:#8a5a00; }
+.adet { display:flex; align-items:center; gap:8px; margin:20px 0; flex-wrap:wrap; }
+.adet output { min-width:36px; text-align:center; font-weight:600; }
+.yok { text-align:center; padding:90px 0; }
+</style>
+</head>
+<body>
+<header class="ust"><div class="kap">
+  <a class="logo" href="index.html">Filiz</a>
+  <nav><a href="index.html">Ana Sayfa</a><a href="contact.html">İletişim</a></nav>
+  <button type="button" id="sepet-ac">Sepet <span id="sepet-sayac">0</span></button>
+</div></header>
+<main><div class="kap" id="icerik"><p>Ürün yükleniyor…</p></div></main>
+<footer class="alt"><div class="kap">Filiz bitki dükkânı. Ders ödevi için hazırlanmış örnek mağazadır, gerçek satış yapılmaz.</div></footer>
+<dialog id="sepet" aria-labelledby="sepet-baslik">
+  <h2 id="sepet-baslik">Sepetim</h2>
+  <div id="sepet-liste"></div>
+  <p id="sepet-toplam"></p>
+  <div class="sepet-alt"><button type="button" class="dolu" id="sepet-kapat">Kapat</button><button type="button" id="sepet-temizle">Sepeti temizle</button></div>
+</dialog>
+<div class="bildirim" id="bildirim" role="status"></div>
+<script>
+const $ = (secici) => document.querySelector(secici);
+const tl = (sayi) => sayi.toLocaleString("tr-TR") + " TL";
+
+function el(etiket, ozellikler = {}, ...cocuklar) {
+  const e = Object.assign(document.createElement(etiket), ozellikler);
+  e.append(...cocuklar);
+  return e;
+}
+
+async function urunleriGetir() {
+  const yanit = await fetch("products.json");
+  if (!yanit.ok) throw new Error("Ürünler yüklenemedi.");
+  return yanit.json();
+}
+
+/* Sepet: localStorage içinde [{id, ad, fiyat, adet}] */
+function sepetOku() {
+  try { const s = JSON.parse(localStorage.getItem("sepet")); return Array.isArray(s) ? s : []; }
+  catch { return []; }
+}
+
+function sepetYaz(sepet) {
+  localStorage.setItem("sepet", JSON.stringify(sepet));
+  sepetGoster();
+}
+
+function sepeteEkle(urun, adet = 1) {
+  const sepet = sepetOku();
+  let satir = sepet.find((s) => s.id === urun.id);
+  if (!satir) sepet.push(satir = { id: urun.id, ad: urun.ad, fiyat: urun.fiyat, adet: 0 });
+  const eklenen = Math.min(adet, urun.stok - satir.adet);
+  if (eklenen <= 0) return bildir("Stoktaki ürünün tamamı sepetinizde.");
+  satir.adet += eklenen;
+  sepetYaz(sepet);
+  bildir(eklenen < adet ? `Stokta yalnızca ${eklenen} adet kalmıştı, sepete eklendi.` : `${urun.ad} sepete eklendi.`);
+}
+
+function sepetGoster() {
+  const sepet = sepetOku();
+  $("#sepet-sayac").textContent = sepet.reduce((t, s) => t + s.adet, 0);
+  $("#sepet-liste").replaceChildren(...sepet.map((s) => el("div", { className: "sepet-satir" },
+    el("span", { textContent: `${s.ad} × ${s.adet}` }),
+    el("span", { textContent: tl(s.fiyat * s.adet) }),
+    el("button", { type: "button", textContent: "Sil", ariaLabel: `${s.ad} ürününü sil`,
+      onclick: () => sepetYaz(sepetOku().filter((x) => x.id !== s.id)) }))));
+  $("#sepet-toplam").textContent = sepet.length
+    ? "Toplam: " + tl(sepet.reduce((t, s) => t + s.fiyat * s.adet, 0)) : "Sepetiniz boş.";
+  $("#sepet-temizle").disabled = !sepet.length;
+}
+
+let bildirimSayaci;
+function bildir(metin) {
+  $("#bildirim").textContent = metin;
+  $("#bildirim").classList.add("acik");
+  clearTimeout(bildirimSayaci);
+  bildirimSayaci = setTimeout(() => $("#bildirim").classList.remove("acik"), 2500);
+}
+
+$("#sepet-ac").onclick = () => $("#sepet").showModal();
+$("#sepet-kapat").onclick = () => $("#sepet").close();
+$("#sepet-temizle").onclick = () => sepetYaz([]);
+addEventListener("storage", sepetGoster);
+sepetGoster();
+
+/* Ürün sayfası: adresteki id ile ürünü bulur */
+function bulunamadi(baslik, aciklama) {
+  $("#icerik").replaceChildren(el("div", { className: "yok" }, el("h1", { textContent: baslik }),
+    el("p", { textContent: aciklama }), el("a", { className: "dugme dolu", href: "index.html", textContent: "Ana sayfaya dön" })));
+}
+
+function detay(u) {
+  document.title = `${u.ad} | Filiz`;
+  const fiyat = el("p", { className: "fiyat", textContent: tl(u.fiyat) });
+  if (u.eski_fiyat > u.fiyat) fiyat.append(el("span", { className: "eski", textContent: tl(u.eski_fiyat) }));
+  const dolu = Math.round(u.puan);
+  const yildiz = el("p", { className: "yildiz", textContent: "★".repeat(dolu) + "☆".repeat(5 - dolu) + ` ${u.puan.toLocaleString("tr-TR")} / 5` });
+
+  let adet = 1;
+  const sayi = el("output", { textContent: adet });
+  const eksi = el("button", { type: "button", textContent: "-", ariaLabel: "Adedi azalt", onclick: () => ayarla(adet - 1) });
+  const arti = el("button", { type: "button", textContent: "+", ariaLabel: "Adedi artır", onclick: () => ayarla(adet + 1) });
+  function ayarla(yeni) {
+    adet = Math.max(1, Math.min(yeni, u.stok));
+    sayi.textContent = adet;
+    eksi.disabled = adet <= 1;
+    arti.disabled = adet >= u.stok;
+  }
+  ayarla(1);
+
+  const stok = u.stok === 0 ? "Stokta yok" : u.stok < 5 ? `Son ${u.stok} ürün!` : `Stokta ${u.stok} adet var`;
+  $("#icerik").replaceChildren(el("div", { className: "detay" },
+    el("img", { src: u.gorsel, alt: u.ad }),
+    el("div", {},
+      el("span", { className: "kategori", textContent: u.kategori }), el("h1", { textContent: u.ad }), yildiz, fiyat,
+      el("p", { textContent: u.kisa_aciklama }),
+      el("ul", {}, ...u.ozellikler.map((o) => el("li", { textContent: o }))),
+      el("p", { className: u.stok < 5 ? "uyari" : "", textContent: stok }),
+      el("div", { className: "adet" }, eksi, sayi, arti,
+        el("button", { type: "button", className: "dolu", textContent: "Sepete Ekle", disabled: !u.stok, onclick: () => sepeteEkle(u, adet) })))));
+}
+
+const id = new URLSearchParams(window.location.search).get("id");
+urunleriGetir().then((veri) => {
+  const urun = veri.find((u) => String(u.id) === id);
+  urun ? detay(urun) : bulunamadi("Ürün bulunamadı", "Bu adreste bir ürün yok, kaldırılmış olabilir.");
+}).catch(() => bulunamadi("Ürün yüklenemedi", "Siteyi yerel sunucu ile açın: python -m http.server 8000"));
+</script>
+</body>
+</html>

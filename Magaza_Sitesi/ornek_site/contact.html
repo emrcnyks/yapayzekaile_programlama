@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim | Filiz</title>
+<style>
+:root { --zemin:#f7f5ee; --yazi:#22302a; --soluk:#5d6b63; --yesil:#24523a; --cizgi:#d9d8cb; --kirmizi:#a8322a; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--zemin); color:var(--yazi); font:16px/1.55 "Segoe UI",system-ui,sans-serif; min-height:100vh; display:flex; flex-direction:column; }
+main { flex:1; width:100%; }
+.kap { width:min(1100px,100% - 32px); margin-inline:auto; }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:600; line-height:1.2; margin:0; }
+button,input,textarea { font:inherit; color:inherit; }
+button,.dugme { display:inline-block; border:1px solid var(--yesil); background:none; color:var(--yesil); padding:9px 16px; border-radius:4px; cursor:pointer; text-decoration:none; }
+.dolu { background:var(--yesil); color:#fff; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+:focus-visible { outline:3px solid #d49a3a; outline-offset:2px; }
+.ust { border-bottom:1px solid var(--cizgi); background:var(--zemin); position:sticky; top:0; z-index:5; }
+.ust .kap { display:flex; align-items:center; gap:20px; min-height:64px; }
+.logo { font:600 24px Georgia,serif; color:var(--yesil); text-decoration:none; margin-right:auto; }
+.ust nav { display:flex; gap:18px; }
+.ust nav a { color:inherit; text-decoration:none; padding:6px 0; }
+.ust nav a[aria-current] { border-bottom:2px solid var(--yesil); }
+#sepet-sayac { background:var(--yesil); color:#fff; border-radius:10px; padding:1px 8px; margin-left:4px; font-size:14px; }
+.alt { border-top:1px solid var(--cizgi); margin-top:64px; padding:24px 0; color:var(--soluk); }
+dialog { border:0; border-radius:8px; padding:24px; width:min(460px,100% - 32px); color:inherit; }
+dialog::backdrop { background:rgb(20 35 27 / .5); }
+.sepet-satir { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--cizgi); }
+.sepet-satir span:first-child { flex:1; }
+.sepet-alt { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.bildirim { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--yazi); color:#fff; padding:10px 18px; border-radius:4px; opacity:0; transition:opacity .2s; pointer-events:none; }
+.bildirim.acik { opacity:1; }
+.eski { color:var(--soluk); text-decoration:line-through; margin-left:8px; font-weight:400; }
+.uyari { color:var(--kirmizi); font-weight:600; }
+@media (max-width:480px) { .ust .kap { gap:12px; } .logo { font-size:20px; } .ust nav { gap:12px; } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+
+section { padding-top:44px; }
+.bilgi { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; margin-top:20px; }
+.bilgi > div { background:#fff; border:1px solid var(--cizgi); border-radius:6px; padding:20px; }
+.bilgi p { margin-bottom:0; }
+.soru { border-bottom:1px solid var(--cizgi); }
+.soru h3 { font:inherit; }
+.soru button { width:100%; border:0; text-align:left; padding:16px 0; color:var(--yazi); font-weight:600; display:flex; justify-content:space-between; gap:12px; }
+.soru button::after { content:"+"; }
+.soru button[aria-expanded=true]::after { content:"-"; }
+.cevap { max-height:0; overflow:hidden; transition:max-height .3s ease; }
+.cevap p { margin:0; padding-bottom:16px; }
+form { max-width:560px; margin-top:20px; }
+.alan { display:grid; gap:4px; margin-bottom:16px; }
+.alan input,.alan textarea { padding:10px 12px; border:1px solid var(--soluk); border-radius:4px; background:#fff; width:100%; }
+.alan [aria-invalid=true] { border-color:var(--kirmizi); }
+</style>
+</head>
+<body>
+<header class="ust"><div class="kap">
+  <a class="logo" href="index.html">Filiz</a>
+  <nav><a href="index.html">Ana Sayfa</a><a href="contact.html" aria-current="page">İletişim</a></nav>
+  <button type="button" id="sepet-ac">Sepet <span id="sepet-sayac">0</span></button>
+</div></header>
+<main><div class="kap">
+<section><h1>İletişim</h1><div class="bilgi">
+<div><h2>Kargo</h2><p>Siparişler 2-4 iş gününde ulaşır.</p></div>
+<div><h2>Garanti</h2><p>Bitkiler teslimden sonra 14 gün canlılık garantilidir.</p></div>
+<div><h2>Memnuniyet</h2><p>Beğenmediğiniz saksıyı 14 gün içinde iade edebilirsiniz.</p></div>
+</div></section>
+<section><h2>Sıkça sorulan sorular</h2><div class="soru"><h3><button type="button" aria-expanded="false" aria-controls="c0">Bitkim yolda zarar görürse ne yapmalıyım?</button></h3><div class="cevap" id="c0" inert><p>Paketin fotoğrafını iki gün içinde bize gönderin, yenisini yollayalım.</p></div></div><div class="soru"><h3><button type="button" aria-expanded="false" aria-controls="c1">Hangi bitki az ışıkta yaşar?</button></h3><div class="cevap" id="c1" inert><p>Paşa kılıcı az ışığa dayanıklıdır, barış çiçeği de yarı gölgeyi sever.</p></div></div><div class="soru"><h3><button type="button" aria-expanded="false" aria-controls="c2">Bitkiler saksısıyla mı geliyor?</button></h3><div class="cevap" id="c2" inert><p>Evet, plastik üretim saksısıyla gelir. Dekoratif saksılar ayrı satılır.</p></div></div><div class="soru"><h3><button type="button" aria-expanded="false" aria-controls="c3">Siparişimi iptal edebilir miyim?</button></h3><div class="cevap" id="c3" inert><p>Kargoya verilmeden önce ücretsiz iptal edebilirsiniz.</p></div></div></section>
+<section><h2>Bize yazın</h2><form id="form" novalidate>
+<div class="alan"><label for="ad">Ad Soyad</label><input id="ad" name="ad" type="text" aria-describedby="ad-hata"><span class="uyari" id="ad-hata"></span></div><div class="alan"><label for="eposta">E-posta</label><input id="eposta" name="eposta" type="email" aria-describedby="eposta-hata"><span class="uyari" id="eposta-hata"></span></div><div class="alan"><label for="konu">Konu</label><input id="konu" name="konu" type="text" aria-describedby="konu-hata"><span class="uyari" id="konu-hata"></span></div><div class="alan"><label for="mesaj">Mesaj</label><textarea id="mesaj" name="mesaj" rows="5" aria-describedby="mesaj-hata"></textarea><span class="uyari" id="mesaj-hata"></span></div>
+<button class="dolu">Gönder</button><p id="sonuc" role="status"></p></form></section></div></main>
+<footer class="alt"><div class="kap">Filiz bitki dükkânı. Ders ödevi için hazırlanmış örnek mağazadır, gerçek satış yapılmaz.</div></footer>
+<dialog id="sepet" aria-labelledby="sepet-baslik">
+  <h2 id="sepet-baslik">Sepetim</h2>
+  <div id="sepet-liste"></div>
+  <p id="sepet-toplam"></p>
+  <div class="sepet-alt"><button type="button" class="dolu" id="sepet-kapat">Kapat</button><button type="button" id="sepet-temizle">Sepeti temizle</button></div>
+</dialog>
+<div class="bildirim" id="bildirim" role="status"></div>
+<script>
+const $ = (secici) => document.querySelector(secici);
+const tl = (sayi) => sayi.toLocaleString("tr-TR") + " TL";
+
+function el(etiket, ozellikler = {}, ...cocuklar) {
+  const e = Object.assign(document.createElement(etiket), ozellikler);
+  e.append(...cocuklar);
+  return e;
+}
+
+async function urunleriGetir() {
+  const yanit = await fetch("products.json");
+  if (!yanit.ok) throw new Error("Ürünler yüklenemedi.");
+  return yanit.json();
+}
+
+/* Sepet: localStorage içinde [{id, ad, fiyat, adet}] */
+function sepetOku() {
+  try { const s = JSON.parse(localStorage.getItem("sepet")); return Array.isArray(s) ? s : []; }
+  catch { return []; }
+}
+
+function sepetYaz(sepet) {
+  localStorage.setItem("sepet", JSON.stringify(sepet));
+  sepetGoster();
+}
+
+function sepeteEkle(urun, adet = 1) {
+  const sepet = sepetOku();
+  let satir = sepet.find((s) => s.id === urun.id);
+  if (!satir) sepet.push(satir = { id: urun.id, ad: urun.ad, fiyat: urun.fiyat, adet: 0 });
+  const eklenen = Math.min(adet, urun.stok - satir.adet);
+  if (eklenen <= 0) return bildir("Stoktaki ürünün tamamı sepetinizde.");
+  satir.adet += eklenen;
+  sepetYaz(sepet);
+  bildir(eklenen < adet ? `Stokta yalnızca ${eklenen} adet kalmıştı, sepete eklendi.` : `${urun.ad} sepete eklendi.`);
+}
+
+function sepetGoster() {
+  const sepet = sepetOku();
+  $("#sepet-sayac").textContent = sepet.reduce((t, s) => t + s.adet, 0);
+  $("#sepet-liste").replaceChildren(...sepet.map((s) => el("div", { className: "sepet-satir" },
+    el("span", { textContent: `${s.ad} × ${s.adet}` }),
+    el("span", { textContent: tl(s.fiyat * s.adet) }),
+    el("button", { type: "button", textContent: "Sil", ariaLabel: `${s.ad} ürününü sil`,
+      onclick: () => sepetYaz(sepetOku().filter((x) => x.id !== s.id)) }))));
+  $("#sepet-toplam").textContent = sepet.length
+    ? "Toplam: " + tl(sepet.reduce((t, s) => t + s.fiyat * s.adet, 0)) : "Sepetiniz boş.";
+  $("#sepet-temizle").disabled = !sepet.length;
+}
+
+let bildirimSayaci;
+function bildir(metin) {
+  $("#bildirim").textContent = metin;
+  $("#bildirim").classList.add("acik");
+  clearTimeout(bildirimSayaci);
+  bildirimSayaci = setTimeout(() => $("#bildirim").classList.remove("acik"), 2500);
+}
+
+$("#sepet-ac").onclick = () => $("#sepet").showModal();
+$("#sepet-kapat").onclick = () => $("#sepet").close();
+$("#sepet-temizle").onclick = () => sepetYaz([]);
+addEventListener("storage", sepetGoster);
+sepetGoster();
+
+/* İletişim: akordeon ve form doğrulaması */
+document.querySelectorAll(".soru button").forEach((dugme) => {
+  const cevap = document.getElementById(dugme.getAttribute("aria-controls"));
+  dugme.onclick = () => {
+    const ac = dugme.getAttribute("aria-expanded") !== "true";
+    dugme.setAttribute("aria-expanded", ac);
+    cevap.inert = !ac;
+    cevap.style.maxHeight = ac ? cevap.scrollHeight + "px" : 0;
+  };
+});
+
+const EPOSTA = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+$("#form").addEventListener("submit", (olay) => {
+  olay.preventDefault();
+  let ilkHatali = null;
+  for (const alan of ["ad", "eposta", "konu", "mesaj"]) {
+    const kutu = document.getElementById(alan), deger = kutu.value.trim();
+    const hata = !deger ? "Bu alan boş bırakılamaz."
+      : alan === "eposta" && !EPOSTA.test(deger) ? "Geçerli bir e-posta yazın, örneğin ad@site.com." : "";
+    document.getElementById(alan + "-hata").textContent = hata;
+    kutu.setAttribute("aria-invalid", Boolean(hata));
+    if (hata) ilkHatali ??= kutu;
+  }
+  $("#sonuc").textContent = "";
+  if (ilkHatali) return ilkHatali.focus();
+  olay.target.reset();
+  $("#sonuc").textContent = "Form doğrulandı. Bu bir örnek site olduğu için mesaj bir yere gönderilmedi.";
+});
+</script>
+</body>
+</html>
